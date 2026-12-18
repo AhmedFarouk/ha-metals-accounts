@@ -2,6 +2,7 @@
 
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4)](https://www.php.net/)
 [![MySQL](https://img.shields.io/badge/MySQL-8%2B-4479A1)](https://www.mysql.com/)
+[![QA](https://github.com/AhmedFarouk/ha-metals-accounts/actions/workflows/qa.yml/badge.svg)](https://github.com/AhmedFarouk/ha-metals-accounts/actions/workflows/qa.yml)
 [![Version](https://img.shields.io/badge/version-1.5.0-CA9B38)](CHANGELOG.md)
 
 **A lightweight, self-hosted customer ledger for precious metals and cash.** Native PHP MVC, MySQL and vanilla JavaScript, designed for Egyptian jewelry businesses. Arabic-first RTL with partial English LTR support and light/dark themes.
@@ -68,3 +69,9 @@ This public source release contains no real customer records, original spreadshe
 ## Project status and licensing
 
 Source baseline: v1.5.0, prepared for public distribution. This repository is publicly readable; no open-source license has been granted pending the owner's explicit choice. Do not assume permission to redistribute or relicense.
+
+## Related HA projects
+
+- [HA Metals](https://github.com/AhmedFarouk/ha-metals) — market intelligence and price export API, including gold, silver and FX observations.
+- [HA WhatsApp Price Publisher](https://github.com/AhmedFarouk/ha-whatsapp-price-publisher) — price-feed driven publishing for approved WhatsApp destinations.
+- [HA HR](https://github.com/AhmedFarouk/hr) — early human resources management development prototype.
