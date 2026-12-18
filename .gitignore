@@ -1,0 +1,38 @@
+# Secrets and deployment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+auth.json
+# Private records, uploads, logs, backups and dumps
+/database/source_excel.json
+/database/*.sqlite*
+/database/*.sql
+!/database/schema.sql
+/archive/
+/storage/*
+!/storage/.gitkeep
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.tar
+*.gz
+*.log
+*.bak
+*.dump
+*.sql
+!/database/schema.sql
+# Local dependencies and development metadata
+/vendor/
+/node_modules/
+/.idea/
+/.vscode/
+.DS_Store
+!/storage/branding/
+/storage/branding/*
+!/storage/branding/.gitkeep

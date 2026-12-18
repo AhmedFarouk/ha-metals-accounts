@@ -1,0 +1,27 @@
+# HA Metals Accounts — Apache 2.4 / cPanel / public_html/acc
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+ServerSignature Off
+
+# Disable access to all sensitive application/configuration/content files.
+<FilesMatch "^(\.env(\..*)?|\.gitignore|\.htaccess|.*\.(sql|json|md|xlsx|xls|zip|log|ini|bak|txt|yml|yaml|lock))$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Relative rewrites support root and subdirectory deployments.
+  RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,END,NC]
+  RewriteRule ^(app|database|storage|scripts|tests|docs|archive|config|vendor)(/|$) - [F,END,NC]
+  # Block web access to the physical public directory. Internal rewrites work.
+  RewriteRule ^public(/|$) - [F,END,NC]
+  # Serve assets from public/ without exposing private root files.
+  RewriteRule ^assets/(.*)$ public/assets/$1 [END,NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [QSA,END]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

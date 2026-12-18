@@ -1,0 +1,6 @@
+<section class="login-card">
+<div class="login-decoration"><div class="login-mark"><?php if(($system['logo_filename']??'')!==''):?><img class="login-brand-logo" src="<?=h(url('brand/logo?v='.substr(hash('sha256',$system['logo_filename']),0,12)))?>" alt="<?=h($systemName)?>"><?php else:?>EB<?php endif;?></div><div class="login-orb"></div><p class="eyebrow light">PRIVATE ACCOUNTING</p><h1><?=h($systemName)?></h1><p>متابعة أرصدة العملاء، الحركات النقدية، والمعادن بدقة ضمن مساحة عمل آمنة.</p><div class="login-foot">Gold · Silver · Cash</div></div>
+<div class="login-form"><div class="section-kicker">SECURE ACCESS</div><h2>تسجيل الدخول</h2><p class="muted">استخدم بيانات الحساب المصرح له للوصول إلى النظام.</p>
+<form action="<?=h(url('login'))?>" method="post" class="form-stack"><input type="hidden" name="_csrf" value="<?=h(\App\Core\Util::csrf())?>"><label>البريد الإلكتروني<input type="email" name="email" autocomplete="username" inputmode="email" required placeholder="name@company.com" maxlength="190"></label><label>كلمة المرور<input type="password" name="password" autocomplete="current-password" required minlength="12" placeholder="••••••••••••"></label><button class="btn primary full" type="submit">دخول النظام <span>←</span></button></form>
+<p class="help-text">تتم حماية الجلسة وتقييد محاولات الدخول المتكررة.</p>
+</div></section>
